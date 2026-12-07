@@ -12,7 +12,7 @@
     --text: #000;
     --muted: gray;
     --soft-bg: #E3E6F3;
-    --newsletter-bg: rgb(3, 114, 118);
+    --deep: rgb(3, 114, 118);
 }
 
 * {
@@ -159,8 +159,13 @@ button.white {
 /* ---------- Hero ---------- */
 
 #hero {
-    background-image: url("woman-shopping-with-credit-card.jpg");
-    height: 90vh;
+    /* White fade on the left keeps the headline readable over the photo */
+    background-image:
+        linear-gradient(90deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.6) 40%, rgba(255, 255, 255, 0) 65%),
+        url("woman-shopping-with-credit-card.jpg");
+    height: 85vh;
+    min-height: 480px;
+    max-height: 760px;
     width: 100%;
     background-size: cover;
     background-position: top 0 right 25%;
@@ -179,56 +184,195 @@ button.white {
     color: var(--brand);
 }
 
-#hero button {
-    background-color: transparent;
-    background-image: url("Black-dash-sign-Rough-texture-brush-str-Graphics-38548501-1.png");
-    background-size: 80%;
-    background-repeat: no-repeat;
-    color: var(--brand);
-    padding: 12px 60px 12px 45px;
-    border: 0;
-    cursor: pointer;
-    font-weight: 700;
-    font-size: 15px;
+#hero p {
+    max-width: 480px;
+    color: #222;
+    font-weight: 600;
 }
 
-/* ---------- Feature boxes ---------- */
-
-#feature {
+.hero-actions {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
     flex-wrap: wrap;
+    gap: 12px;
 }
 
-#feature .fe-box {
-    width: 180px;
-    text-align: center;
-    padding: 25px 15px;
-    box-shadow: 20px 20px 34px rgba(0, 0, 0, 0.06);
-    border: 1px solid var(--accent);
-    border-radius: 4px;
-    margin: 15px 0;
+/* Link styled as a button */
+.btn {
+    display: inline-block;
+    padding: 14px 28px;
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+    color: #fff;
+    background-color: var(--brand-dark);
+    border: 2px solid var(--brand-dark);
+    border-radius: 6px;
     transition: 0.2s ease;
 }
 
-#feature .fe-box:hover {
-    box-shadow: 10px 10px 54px rgba(0, 0, 0, 0.12);
+.btn:hover {
+    background-color: var(--brand);
+    border-color: var(--brand);
 }
 
-#feature .fe-box img {
-    width: 50%;
-    border-radius: 50px;
-    margin-bottom: 15px;
+.btn-outline {
+    color: var(--brand-dark);
+    background-color: rgba(255, 255, 255, 0.85);
 }
 
-#feature .fe-box h6 {
-    display: inline-block;
-    padding: 9px 8px 6px 8px;
-    line-height: 1;
-    border-radius: 4px;
-    color: darkgreen;
-    background-color: var(--accent);
+.btn-outline:hover {
+    color: #fff;
+}
+
+/* ---------- Problem ---------- */
+
+#problem {
+    text-align: center;
+}
+
+.problem-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.problem-box {
+    flex: 1 1 280px;
+    max-width: 420px;
+    padding: 25px;
+    border: 1px solid #f3c1c1;
+    background-color: #fff6f6;
+    border-radius: 10px;
+}
+
+.problem-box i {
+    font-size: 30px;
+    color: rgb(182, 54, 75);
+    margin-bottom: 12px;
+}
+
+.problem-box p {
+    margin-bottom: 0;
+}
+
+.problem-answer {
+    margin-top: 30px;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--brand-dark);
+}
+
+/* ---------- How it works ---------- */
+
+#how {
+    text-align: center;
+    background-color: var(--soft-bg);
+}
+
+.steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px 20px;
+    margin-top: 30px;
+}
+
+.step {
+    position: relative;
+    padding: 30px 20px 20px;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+}
+
+.step-num {
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 28px;
+    height: 28px;
+    line-height: 28px;
+    border-radius: 50%;
+    background-color: var(--brand-dark);
+    color: #fff;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.step i {
+    font-size: 32px;
+    color: var(--brand);
+    margin-bottom: 12px;
+}
+
+.step p {
+    margin-bottom: 0;
+}
+
+/* ---------- Pricing promise ---------- */
+
+#pricing {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    text-align: center;
+}
+
+.pricing-item {
+    flex: 1 1 220px;
+    max-width: 320px;
+    padding: 20px;
+}
+
+.pricing-item i {
+    font-size: 28px;
+    color: var(--brand-dark);
+    margin-bottom: 10px;
+}
+
+/* ---------- Seller call to action ---------- */
+
+#seller-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    background-color: var(--deep);
+}
+
+#seller-cta h2 {
+    color: #fff;
+    font-size: 32px;
+    line-height: 40px;
+}
+
+#seller-cta p {
+    color: beige;
+    margin-bottom: 0;
+}
+
+#seller-cta .btn {
+    background-color: #fff;
+    border-color: #fff;
+    color: var(--brand-dark);
+}
+
+#seller-cta .btn:hover {
+    background-color: beige;
+    border-color: beige;
+}
+
+.see-all {
+    margin-top: 25px;
+}
+
+footer .copyright {
+    margin: 20px 0 0;
+    font-size: 13px;
 }
 
 /* ---------- Product grids (home #product1 and #shop) ---------- */
@@ -238,17 +382,15 @@ button.white {
     text-align: center;
 }
 
+/* Equal columns that wrap without leaving gaps */
 .pro-container {
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 20px;
     padding-top: 20px;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 10px;
 }
 
 .pro {
-    width: 23%;
-    min-width: 250px;
     padding: 10px 12px;
     border: 1px solid var(--accent);
     border-radius: 15px;
@@ -265,7 +407,10 @@ button.white {
 
 .pro img {
     width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
     border-radius: 20px;
+    display: block;
 }
 
 .pro .des {
@@ -308,181 +453,6 @@ button.white {
     position: absolute;
     bottom: 20px;
     right: 10px;
-}
-
-/* ---------- Banners ---------- */
-
-#banner {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    background-image: url("oo.jpg");
-    width: 100%;
-    height: 40vh;
-    background-size: cover;
-    background-position: center;
-}
-
-#banner h4 {
-    color: #fff;
-    font-size: 29px;
-}
-
-#banner h2 {
-    color: rgb(14, 77, 132);
-    font-size: 40px;
-    padding: 10px 0;
-}
-
-#banner h2 span {
-    color: rgb(247, 10, 58);
-}
-
-#banner button:hover {
-    background-color: aquamarine;
-    color: azure;
-}
-
-#sm-banner {
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-}
-
-#sm-banner .banner-box {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    background-image: url("black shopping.jpeg");
-    width: 580px;
-    height: 50vh;
-    background-size: cover;
-    background-position: center;
-    padding: 30px;
-}
-
-#sm-banner .banner-box2 {
-    background-image: url("holi.jpg");
-}
-
-#sm-banner h4 {
-    color: rgb(14, 129, 69);
-    font-size: 20px;
-    font-weight: 300;
-}
-
-#sm-banner h2 {
-    color: #000;
-    font-size: 28px;
-    font-weight: 800;
-}
-
-#sm-banner span {
-    color: var(--muted);
-    font-size: 14px;
-    font-weight: 500;
-    padding-bottom: 15px;
-}
-
-#sm-banner .banner-box:hover button {
-    background-color: var(--brand-dark);
-    border: 1px solid var(--brand-dark);
-    color: #fff;
-}
-
-#banner3 {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    padding: 0 80px;
-}
-
-#banner3 .banner-box {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    background-image: url("brown clothes.jpeg");
-    width: 30%;
-    height: 30vh;
-    background-size: cover;
-    background-position: center;
-    padding: 20px;
-    margin: 10px 5px;
-    box-shadow: 0 40px 60px rgba(0, 0, 0, 0.06);
-}
-
-#banner3 .banner-box2 {
-    background-image: url("shop.jpeg");
-}
-
-#banner3 .banner-box3 {
-    background-image: url("sp.jpg");
-}
-
-#banner3 h2 {
-    color: var(--brand-dark);
-    font-weight: 800;
-    font-size: 35px;
-}
-
-#banner3 h3 {
-    color: rgb(182, 54, 75);
-    font-weight: 800;
-    font-size: 15px;
-}
-
-/* ---------- Newsletter ---------- */
-
-#newsletter {
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    align-items: center;
-    background-color: var(--newsletter-bg);
-}
-
-#newsletter h4 {
-    font-size: 25px;
-    font-weight: 700;
-    color: whitesmoke;
-}
-
-#newsletter p {
-    font-size: 20px;
-    font-weight: 600;
-    color: beige;
-}
-
-#newsletter p span {
-    color: gold;
-}
-
-#newsletter .form {
-    display: flex;
-    width: 40%;
-}
-
-#newsletter input {
-    height: 3.125rem;
-    padding: 0 1.25rem;
-    font-size: 20px;
-    width: 100%;
-    border: 1px solid transparent;
-    border-radius: 4px 0 0 4px;
-    outline: none;
-}
-
-#newsletter button {
-    background-color: #0b635d;
-    color: beige;
-    white-space: nowrap;
-    border-radius: 0 4px 4px 0;
 }
 
 /* ---------- Forms (sell, contact) ---------- */
@@ -620,41 +590,8 @@ footer .social a:hover {
         background-position: top 30% right 30%;
     }
 
-    #feature {
-        justify-content: center;
-    }
-
-    #feature .fe-box {
-        margin: 15px;
-    }
-
-    .pro-container {
-        justify-content: center;
-    }
-
-    .pro {
-        width: 45%;
-    }
-
-    #banner {
-        height: 20vh;
-    }
-
-    #sm-banner .banner-box {
-        min-width: 100%;
-        height: 30vh;
-    }
-
-    #banner3 {
-        padding: 0 40px;
-    }
-
-    #banner3 .banner-box {
-        width: 28%;
-    }
-
-    #newsletter .form {
-        width: 70%;
+    .steps {
+        grid-template-columns: repeat(2, 1fr);
     }
 }
 
@@ -688,48 +625,28 @@ footer .social a:hover {
 
     #hero {
         padding: 0 20px;
+        background-image:
+            linear-gradient(rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.75)),
+            url("woman-shopping-with-credit-card.jpg");
         background-position: 55%;
     }
 
-    #feature {
-        justify-content: space-between;
+    .steps {
+        grid-template-columns: 1fr;
     }
 
-    #feature .fe-box {
-        width: 155px;
-        margin: 0 0 15px 0;
+    .hero-actions .btn {
+        flex: 1 1 100%;
+        text-align: center;
     }
 
-    .pro {
+    #seller-cta h2 {
+        font-size: 26px;
+        line-height: 32px;
+    }
+
+    #seller-cta .btn {
         width: 100%;
-        min-width: 0;
-    }
-
-    #banner {
-        height: 40vh;
-    }
-
-    #sm-banner .banner-box {
-        height: 40vh;
-    }
-
-    #sm-banner .banner-box2 {
-        margin-top: 20px;
-    }
-
-    #banner3 {
-        padding: 0 20px;
-    }
-
-    #banner3 .banner-box {
-        width: 100%;
-    }
-
-    #newsletter {
-        padding: 40px 20px;
-    }
-
-    #newsletter .form {
-        width: 100%;
+        text-align: center;
     }
 }
