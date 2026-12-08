@@ -58,8 +58,13 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "django.contrib.humanize",  # number formatting such as 525,000
     # QUICK MARKET apps
+    "accounts",
     "marketplace",
 ]
+
+# Our own user model (accounts/models.py), so users can get phone-number
+# login and payout details later without rebuilding the database.
+AUTH_USER_MODEL = "accounts.User"
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
