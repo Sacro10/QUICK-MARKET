@@ -41,9 +41,12 @@ Stop the server with `Ctrl+C`.
 | `manage.py` | Django's command-line tool |
 | `quickmarket/settings.py` | App settings; secrets come from `.env` |
 | `quickmarket/urls.py` | Which web address shows which page |
+| `marketplace/` | The marketplace app: homepage now, shop and selling pages next |
+| `templates/` | Page templates; `base.html` holds the header and footer shared by every page |
+| `static/` | CSS, JavaScript and site images used by the Django app |
 | `requirements.txt` | Python packages to install |
 | `.env.example` | Template for your private `.env` file |
-| `index.html`, `shop.html`, `style.css`, ... | Current static site, moving into Django templates |
+| `index.html`, `shop.html`, `style.css`, ... | Current static site on GitHub Pages, being replaced by the Django version |
 
 ## Golden rule
 
