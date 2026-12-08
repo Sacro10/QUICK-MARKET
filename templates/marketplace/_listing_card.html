@@ -1,0 +1,11 @@
+{% load humanize %}
+{# One product card. Used on the homepage and in the shop. Expects "listing". #}
+<a class="pro" href="{{ listing.get_absolute_url }}">
+    <img src="{{ listing.image.url }}" alt="{{ listing.title }}" loading="lazy">
+    <div class="des">
+        <span>{{ listing.get_category_display }} &middot; {{ listing.city }}</span>
+        <h5>{{ listing.title }}</h5>
+        <h4>{{ listing.price|intcomma }} FCFA</h4>
+    </div>
+    <span class="pro-icon" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+</a>
