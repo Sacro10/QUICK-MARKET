@@ -8,4 +8,6 @@ app_name = "marketplace"
 
 urlpatterns = [
     path("", views.home, name="home"),
+    path("shop/", views.shop, name="shop"),
+    path("shop/<int:pk>/", views.listing_detail, name="listing_detail"),
 ]
