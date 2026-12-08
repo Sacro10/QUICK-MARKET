@@ -1,5 +1,4 @@
 {% extends "base.html" %}
-{% load static humanize %}
 
 {% block content %}
     <!-- 1. The promise -->
@@ -9,7 +8,7 @@
         <h1>Without the fear.</h1>
         <p>Pay with MTN MoMo or Orange Money. We hold your money until you receive your item.</p>
         <div class="hero-actions">
-            <a href="/shop/" class="btn">Shop safely</a>
+            <a href="{% url 'marketplace:shop' %}" class="btn">Shop safely</a>
             <a href="/sell/" class="btn btn-outline">Sell for free</a>
         </div>
     </section>
@@ -63,26 +62,18 @@
         </div>
     </section>
 
-    <!-- 4. Featured listings (one card template, repeated for each item) -->
+    <!-- 4. Newest listings, straight from the database -->
     <section id="product1" class="section-p1">
         <h2>Featured listings</h2>
         <p>Phones, laptops and consoles</p>
         <div class="pro-container">
-            {% for item in featured %}
-            <div class="pro">
-                <img src="{% static item.image %}" alt="{{ item.name }}" loading="lazy">
-                <div class="des">
-                    <span>{{ item.category }}</span>
-                    <h5>{{ item.name }}</h5>
-                    <h4>{{ item.price|intcomma }} FCFA</h4>
-                </div>
-                <a href="/shop/" aria-label="View {{ item.name }} in the shop"><i class="fa-solid fa-cart-shopping"></i></a>
-            </div>
+            {% for listing in featured %}
+                {% include "marketplace/_listing_card.html" %}
             {% empty %}
-            <p>No listings yet. Be the first to sell!</p>
+                <p class="empty">No listings yet. Be the first to sell!</p>
             {% endfor %}
         </div>
-        <a href="/shop/" class="btn see-all">See all listings</a>
+        <a href="{% url 'marketplace:shop' %}" class="btn see-all">See all listings</a>
     </section>
 
     <!-- 5. Pricing promise: no subscription -->
