@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% load static humanize %}
+
+{% block content %}
+    <!-- 1. The promise -->
+    <section id="hero">
+        <h4>Buy &amp; sell in Cameroon</h4>
+        <h2>Buy from strangers.</h2>
+        <h1>Without the fear.</h1>
+        <p>Pay with MTN MoMo or Orange Money. We hold your money until you receive your item.</p>
+        <div class="hero-actions">
+            <a href="/shop/" class="btn">Shop safely</a>
+            <a href="/sell/" class="btn btn-outline">Sell for free</a>
+        </div>
+    </section>
+
+    <!-- 2. The problem -->
+    <section id="problem" class="section-p1">
+        <h2>Online deals here fail for one reason: trust</h2>
+        <div class="problem-grid">
+            <div class="problem-box">
+                <i class="fa-solid fa-user-secret"></i>
+                <h4>The buyer pays first...</h4>
+                <p>...and the seller stops answering on WhatsApp.</p>
+            </div>
+            <div class="problem-box">
+                <i class="fa-solid fa-box-open"></i>
+                <h4>The seller delivers first...</h4>
+                <p>...and the buyer never sends the money.</p>
+            </div>
+        </div>
+        <p class="problem-answer">QUICK MARKET sits in the middle, so nobody has to "just trust".</p>
+    </section>
+
+    <!-- 3. How it works -->
+    <section id="how" class="section-p1">
+        <h2>How it works</h2>
+        <div class="steps">
+            <div class="step">
+                <span class="step-num">1</span>
+                <i class="fa-solid fa-mobile-screen"></i>
+                <h4>You pay</h4>
+                <p>With MTN MoMo or Orange Money.</p>
+            </div>
+            <div class="step">
+                <span class="step-num">2</span>
+                <i class="fa-solid fa-lock"></i>
+                <h4>We hold it</h4>
+                <p>The seller sees the money is secured.</p>
+            </div>
+            <div class="step">
+                <span class="step-num">3</span>
+                <i class="fa-solid fa-truck"></i>
+                <h4>Seller delivers</h4>
+                <p>You check the item matches the listing.</p>
+            </div>
+            <div class="step">
+                <span class="step-num">4</span>
+                <i class="fa-solid fa-circle-check"></i>
+                <h4>Seller gets paid</h4>
+                <p>Only after you confirm. A problem? We step in.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Featured listings (one card template, repeated for each item) -->
+    <section id="product1" class="section-p1">
+        <h2>Featured listings</h2>
+        <p>Phones, laptops and consoles</p>
+        <div class="pro-container">
+            {% for item in featured %}
+            <div class="pro">
+                <img src="{% static item.image %}" alt="{{ item.name }}" loading="lazy">
+                <div class="des">
+                    <span>{{ item.category }}</span>
+                    <h5>{{ item.name }}</h5>
+                    <h4>{{ item.price|intcomma }} FCFA</h4>
+                </div>
+                <a href="/shop/" aria-label="View {{ item.name }} in the shop"><i class="fa-solid fa-cart-shopping"></i></a>
+            </div>
+            {% empty %}
+            <p>No listings yet. Be the first to sell!</p>
+            {% endfor %}
+        </div>
+        <a href="/shop/" class="btn see-all">See all listings</a>
+    </section>
+
+    <!-- 5. Pricing promise: no subscription -->
+    <section id="pricing" class="section-p1">
+        <div class="pricing-item">
+            <i class="fa-solid fa-tag"></i>
+            <h4>Free to list</h4>
+            <p>Post your item at no cost.</p>
+        </div>
+        <div class="pricing-item">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <h4>Free to browse</h4>
+            <p>No account needed to look around.</p>
+        </div>
+        <div class="pricing-item">
+            <i class="fa-solid fa-ban"></i>
+            <h4>No subscription. Ever.</h4>
+            <p>We only earn a small fee when a sale completes safely.</p>
+        </div>
+    </section>
+
+    <!-- 6. Seller call to action -->
+    <section id="seller-cta" class="section-p1">
+        <div>
+            <h2>Selling a phone or laptop?</h2>
+            <p>Reach buyers who are ready to pay, and get your money without the risk.</p>
+        </div>
+        <a href="/sell/" class="btn">List your item for free</a>
+    </section>
+{% endblock %}
