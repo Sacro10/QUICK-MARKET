@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% load humanize %}
+
+{% block title %}{{ listing.title }} - QUICK MARKET{% endblock %}
+{% block description %}{{ listing.title }} for {{ listing.price|intcomma }} FCFA in {{ listing.city }}, on QUICK MARKET.{% endblock %}
+
+{% block content %}
+    <section id="listing" class="section-p1">
+        <a href="{% url 'marketplace:shop' %}" class="back-link"><i class="fa-solid fa-arrow-left"></i> Back to the shop</a>
+
+        <div class="listing-layout">
+            <img src="{{ listing.image.url }}" alt="{{ listing.title }}" class="listing-photo">
+
+            <div class="listing-info">
+                <span class="listing-category">{{ listing.get_category_display }}</span>
+                <h1>{{ listing.title }}</h1>
+                <p class="listing-price">{{ listing.price|intcomma }} FCFA</p>
+
+                <ul class="listing-facts">
+                    <li><i class="fa-solid fa-circle-info"></i>{{ listing.get_condition_display }}</li>
+                    <li><i class="fa-solid fa-location-dot"></i>{{ listing.city }}</li>
+                    <li><i class="fa-regular fa-clock"></i>Listed {{ listing.created_at|naturaltime }}</li>
+                </ul>
+
+                {% if listing.description %}
+                <p class="listing-description">{{ listing.description|linebreaksbr }}</p>
+                {% endif %}
+
+                {# The real "Buy safely" button arrives with the payment steps. #}
+                <button class="btn" type="button" disabled>Buy safely: coming soon</button>
+                <p class="listing-note"><i class="fa-solid fa-lock"></i> When payments open, your money will be held until you confirm you received this item.</p>
+            </div>
+        </div>
+    </section>
+{% endblock %}
