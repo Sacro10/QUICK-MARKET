@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Shop - QUICK MARKET{% endblock %}
+
+{% block content %}
+    <section id="shop" class="section-p1">
+        <h2>Shop</h2>
+        <p>Phones, laptops and consoles from sellers across Cameroon.</p>
+
+        <nav class="filters" aria-label="Categories">
+            <a href="{% url 'marketplace:shop' %}" class="chip{% if not current_category %} active{% endif %}">All</a>
+            {% for value, label in categories %}
+            <a href="?category={{ value }}" class="chip{% if value == current_category %} active{% endif %}">{{ label }}</a>
+            {% endfor %}
+        </nav>
+
+        <div class="pro-container">
+            {% for listing in listings %}
+                {% include "marketplace/_listing_card.html" %}
+            {% empty %}
+                <p class="empty">No listings here yet.</p>
+            {% endfor %}
+        </div>
+    </section>
+{% endblock %}
