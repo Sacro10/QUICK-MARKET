@@ -34,6 +34,25 @@ that generates one is written in the file. Then:
 
 Stop the server with `Ctrl+C`.
 
+To fill an empty database with the six sample laptops and consoles (for testing only):
+
+```
+.venv\Scripts\python manage.py load_sample_listings
+```
+
+## Add, edit or hide listings
+
+In the admin panel, open **Marketplace > Listings**. Use **Add listing** for a new item.
+Untick **Is active** to hide a listing that was sold or withdrawn.
+
+## Run the automated tests
+
+```
+.venv\Scripts\python manage.py test
+```
+
+Run them before every push: if one fails, something that used to work is broken.
+
 ## Project layout
 
 | Path | What it is |
@@ -41,7 +60,9 @@ Stop the server with `Ctrl+C`.
 | `manage.py` | Django's command-line tool |
 | `quickmarket/settings.py` | App settings; secrets come from `.env` |
 | `quickmarket/urls.py` | Which web address shows which page |
-| `marketplace/` | The marketplace app: homepage now, shop and selling pages next |
+| `marketplace/` | The marketplace app: listings, homepage, shop and listing pages |
+| `accounts/` | QUICK MARKET users (our own user model) |
+| `media/` | Photos uploaded for listings; stays on your computer, not on GitHub |
 | `templates/` | Page templates; `base.html` holds the header and footer shared by every page |
 | `static/` | CSS, JavaScript and site images used by the Django app |
 | `requirements.txt` | Python packages to install |
