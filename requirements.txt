@@ -1,0 +1,4 @@
+# Python packages QUICK MARKET needs. Install them with:
+#   python -m pip install -r requirements.txt
+Django==6.1.4          # the web framework
+python-dotenv==1.2.4   # reads secret settings from the local .env file
