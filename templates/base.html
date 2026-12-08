@@ -1,0 +1,54 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}QUICK MARKET - Buy and sell safely in Cameroon{% endblock %}</title>
+    <meta name="description" content="{% block description %}Buy from strangers without the fear. Pay with MTN MoMo or Orange Money, we hold the money until you receive your item.{% endblock %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+    {# Shared by every page: header and footer are written only here. #}
+    {% url 'marketplace:home' as home_url %}
+    <section id="header">
+        <a href="{{ home_url }}"><img src="{% static 'img/logo.jpg' %}" class="logo" alt="QUICK MARKET logo"></a>
+
+        <div>
+            <ul id="navbar">
+                <li><a href="{{ home_url }}"{% if request.path == home_url %} class="active"{% endif %}><b>Home</b></a></li>
+                {# The pages below move into Django over the next days. #}
+                <li><a href="/shop/"{% if request.path == "/shop/" %} class="active"{% endif %}><b>Shop</b></a></li>
+                <li><a href="/blog/"{% if request.path == "/blog/" %} class="active"{% endif %}><b>Blog</b></a></li>
+                <li><a href="/sell/"{% if request.path == "/sell/" %} class="active"{% endif %}><b>Sell</b></a></li>
+                <li><a href="/about/"{% if request.path == "/about/" %} class="active"{% endif %}><b>About</b></a></li>
+                <li><a href="/contact/"{% if request.path == "/contact/" %} class="active"{% endif %}><b>Contact</b></a></li>
+                <a href="#" id="close" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></a>
+            </ul>
+        </div>
+        <div class="mobile">
+            <i id="bar" class="fa-solid fa-bars" aria-label="Open menu"></i>
+        </div>
+    </section>
+
+    {% block content %}{% endblock %}
+
+    <footer class="section-p1">
+        <div class="col">
+            <h4>Follow Us</h4>
+            <p>Stay connected with us on social media!</p>
+            <div class="social">
+                <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+                <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+        </div>
+        <p class="copyright">&copy; {% now "Y" %} QUICK MARKET</p>
+    </footer>
+
+    <script src="{% static 'js/script.js' %}"></script>
+</body>
+
+</html>
