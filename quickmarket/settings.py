@@ -56,6 +56,9 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
+    "django.contrib.humanize",  # number formatting such as 525,000
+    # QUICK MARKET apps
+    "marketplace",
 ]
 
 MIDDLEWARE = [
@@ -122,6 +125,7 @@ USE_TZ = True
 # Static files (CSS, JavaScript, site images) and uploads ------------------
 
 STATIC_URL = "static/"
+STATICFILES_DIRS = [BASE_DIR / "static"]  # our CSS, JavaScript and site images
 STATIC_ROOT = BASE_DIR / "staticfiles"  # filled by "collectstatic" on the live server
 
 MEDIA_URL = "media/"
