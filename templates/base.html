@@ -13,14 +13,15 @@
 <body>
     {# Shared by every page: header and footer are written only here. #}
     {% url 'marketplace:home' as home_url %}
+    {% with page=request.resolver_match.view_name %}
     <section id="header">
         <a href="{{ home_url }}"><img src="{% static 'img/logo.jpg' %}" class="logo" alt="QUICK MARKET logo"></a>
 
         <div>
             <ul id="navbar">
-                <li><a href="{{ home_url }}"{% if request.path == home_url %} class="active"{% endif %}><b>Home</b></a></li>
+                <li><a href="{{ home_url }}"{% if page == "marketplace:home" %} class="active"{% endif %}><b>Home</b></a></li>
+                <li><a href="{% url 'marketplace:shop' %}"{% if page == "marketplace:shop" or page == "marketplace:listing_detail" %} class="active"{% endif %}><b>Shop</b></a></li>
                 {# The pages below move into Django over the next days. #}
-                <li><a href="/shop/"{% if request.path == "/shop/" %} class="active"{% endif %}><b>Shop</b></a></li>
                 <li><a href="/blog/"{% if request.path == "/blog/" %} class="active"{% endif %}><b>Blog</b></a></li>
                 <li><a href="/sell/"{% if request.path == "/sell/" %} class="active"{% endif %}><b>Sell</b></a></li>
                 <li><a href="/about/"{% if request.path == "/about/" %} class="active"{% endif %}><b>About</b></a></li>
@@ -32,6 +33,7 @@
             <i id="bar" class="fa-solid fa-bars" aria-label="Open menu"></i>
         </div>
     </section>
+    {% endwith %}
 
     {% block content %}{% endblock %}
 
