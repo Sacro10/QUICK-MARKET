@@ -429,19 +429,21 @@ footer .copyright {
     font-size: 14px;
 }
 
-.pro .des i {
-    color: gold;
-    font-size: 12px;
-}
-
 .pro .des h4 {
     padding-top: 7px;
     color: lightseagreen;
     font-size: 15px;
 }
 
-/* Round cart button inside a product card */
-.pro > a {
+/* The whole card is a link to the listing page */
+a.pro {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Round arrow in the corner of a product card */
+.pro .pro-icon {
     width: 40px;
     height: 40px;
     line-height: 40px;
@@ -453,6 +455,115 @@ footer .copyright {
     position: absolute;
     bottom: 20px;
     right: 10px;
+}
+
+.pro-container .empty {
+    grid-column: 1 / -1;
+}
+
+/* ---------- Shop filters ---------- */
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.chip {
+    padding: 8px 16px;
+    border: 1px solid var(--brand-dark);
+    border-radius: 999px;
+    color: var(--brand-dark);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+.chip:hover,
+.chip.active {
+    background-color: var(--brand-dark);
+    color: #fff;
+}
+
+/* ---------- Listing page ---------- */
+
+.back-link {
+    display: inline-block;
+    color: var(--brand-dark);
+    text-decoration: none;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.listing-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 40px;
+    align-items: start;
+}
+
+.listing-photo {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;  /* show the whole item, never crop it */
+    background-color: #f4f4f4;
+    border-radius: 16px;
+}
+
+.listing-category {
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.listing-info h1 {
+    font-size: 32px;
+    line-height: 40px;
+    margin: 6px 0 10px;
+}
+
+.listing-info .listing-price {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--brand-dark);
+    margin: 0 0 15px;
+}
+
+.listing-facts {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.listing-facts i {
+    color: var(--brand);
+    margin-right: 6px;
+}
+
+.listing-info .listing-description {
+    color: #333;
+    line-height: 1.6;
+}
+
+.listing-info .listing-note {
+    font-size: 14px;
+}
+
+.btn[disabled] {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.btn[disabled]:hover {
+    background-color: var(--brand-dark);
+    border-color: var(--brand-dark);
 }
 
 /* ---------- Forms (sell, contact) ---------- */
@@ -588,6 +699,14 @@ footer .social a:hover {
 
     .steps {
         grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Listing page: photo above the details on narrower screens */
+@media (max-width: 800px) {
+    .listing-layout {
+        grid-template-columns: 1fr;
+        gap: 20px;
     }
 }
 
